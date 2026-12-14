@@ -4,6 +4,8 @@ import (
 	"log"
 	"net/http"
 	"time"
+
+	"github.com/hktmslju/olx-api/internal/config"
 )
 
 // Step 1: Define what should happen when someone visits /health
@@ -15,6 +17,14 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 
+	cfg := config.MustLoad()
+
+	// Load environment variables from .env file and inject it into our current process
+	// err := godotenv.Load() // := -> declare a new variable and assign a value
+	// if err != nil {
+	// 	log.Fatal("Error loading .env file")
+	// }
+
 	// Step 2: Connect the /health URL to healthHandler
 	// http.HandleFunc("/health", healthHandler)
 	mux := http.NewServeMux()
@@ -22,18 +32,20 @@ func main() {
 	mux.HandleFunc("/health", healthHandler)
 
 	// Step 3: Display a message in the terminal
-	log.Println("Server running on port 8090")
+	// log.Println("Server is running on %s", srv.Addr)
 
 	srv := http.Server{
-		Addr:         ":8090",
+		Addr:         ":" + cfg.Port,
 		Handler:      mux,
 		ReadTimeout:  10 * time.Second,
 		WriteTimeout: 10 * time.Second,
 		IdleTimeout:  60 * time.Second,
 	}
 
+	log.Printf("Server is running on %s", srv.Addr)
+
 	// Step 4: Start the HTTP server
-	err := srv.ListenAndServe()
+	err := srv.ListenAndServe() // same Go variable used above but assigned with a new value
 
 	if err != nil {
 		log.Fatalf("Server failed: %v", err)
