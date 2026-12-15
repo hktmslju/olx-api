@@ -6,14 +6,15 @@ import (
 	"time"
 
 	"github.com/hktmslju/olx-api/internal/config"
+	"github.com/hktmslju/olx-api/internal/config/handlers"
 )
 
-// Step 1: Define what should happen when someone visits /health
-func healthHandler(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusCreated)
-	w.Write([]byte(`{"status":"OLX API is running!"}`))
-}
+// // Step 1: Define what should happen when someone visits /health
+// func healthHandler(w http.ResponseWriter, r *http.Request) {
+// 	w.Header().Set("Content-Type", "application/json")
+// 	w.WriteHeader(http.StatusCreated)
+// 	w.Write([]byte(`{"status":"OLX API is running!"}`))
+// }
 
 func main() {
 
@@ -29,7 +30,7 @@ func main() {
 	// http.HandleFunc("/health", healthHandler)
 	mux := http.NewServeMux()
 
-	mux.HandleFunc("/health", healthHandler)
+	mux.HandleFunc("/health", handlers.HealthHandler)
 
 	// Step 3: Display a message in the terminal
 	// log.Println("Server is running on %s", srv.Addr)
