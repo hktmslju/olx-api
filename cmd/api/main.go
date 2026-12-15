@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/hktmslju/olx-api/internal/config"
+	"github.com/hktmslju/olx-api/internal/config/db"
 	"github.com/hktmslju/olx-api/internal/config/handlers"
 )
 
@@ -19,6 +20,13 @@ import (
 func main() {
 
 	cfg := config.MustLoad()
+
+	_, err := db.Connect(cfg.DatabaseURL)
+	if err != nil {
+		log.Fatalf("Failed to connect to database: %v", err)
+	}
+
+	log.Println("Successfully connected to the database!")
 
 	// Load environment variables from .env file and inject it into our current process
 	// err := godotenv.Load() // := -> declare a new variable and assign a value
@@ -46,7 +54,7 @@ func main() {
 	log.Printf("Server is running on %s", srv.Addr)
 
 	// Step 4: Start the HTTP server
-	err := srv.ListenAndServe() // same Go variable used above but assigned with a new value
+	err = srv.ListenAndServe() // same Go variable used above but assigned with a new value
 
 	if err != nil {
 		log.Fatalf("Server failed: %v", err)
