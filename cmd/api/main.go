@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/hktmslju/olx-api/internal/config"
-	"github.com/hktmslju/olx-api/internal/config/db"
-	"github.com/hktmslju/olx-api/internal/config/handlers"
+	"github.com/hktmslju/olx-api/internal/db"
+	"github.com/hktmslju/olx-api/internal/handlers"
 )
 
 // // Step 1: Define what should happen when someone visits /health
