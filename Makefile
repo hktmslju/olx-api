@@ -13,4 +13,4 @@ migrate-up:
 
 migrate-down:
 	@echo "Rolling back database migrations..."
-	@go run ./cmd/migrate down
+	@go run ./cmd/migrate down 
