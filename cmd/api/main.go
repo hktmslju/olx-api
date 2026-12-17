@@ -39,6 +39,7 @@ func main() {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/health", handlers.HealthHandler)
+	mux.HandleFunc("/listings", handlers.ListingHandler)
 
 	// Step 3: Display a message in the terminal
 	// log.Println("Server is running on %s", srv.Addr)
