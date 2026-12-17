@@ -45,6 +45,11 @@ func main() {
 		handlers.ListingHandler(database, w, r)
 	})
 
+	mux.HandleFunc(
+		"DELETE /listings/{id}",
+		handlers.NewDeleteListingHandler(database),
+	)
+
 	// Step 3: Display a message in the terminal
 	// log.Println("Server is running on %s", srv.Addr)
 
