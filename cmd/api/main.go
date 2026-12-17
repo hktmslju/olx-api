@@ -21,10 +21,11 @@ func main() {
 
 	cfg := config.MustLoad()
 
-	_, err := db.Connect(cfg.DatabaseURL)
+	database, err := db.Connect(cfg.DatabaseURL)
 	if err != nil {
 		log.Fatalf("Failed to connect to database: %v", err)
 	}
+	defer database.Close()
 
 	log.Println("Successfully connected to the database!")
 
@@ -39,7 +40,10 @@ func main() {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/health", handlers.HealthHandler)
-	mux.HandleFunc("/listings", handlers.ListingHandler)
+
+	mux.HandleFunc("/listings", func(w http.ResponseWriter, r *http.Request) {
+		handlers.ListingHandler(database, w, r)
+	})
 
 	// Step 3: Display a message in the terminal
 	// log.Println("Server is running on %s", srv.Addr)
